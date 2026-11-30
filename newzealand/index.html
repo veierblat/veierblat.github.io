@@ -2444,6 +2444,12 @@ fetch("./data/roadroute.geojson")
               const distance =
                 route.distanceKilometres ?? p.distance;
 
+              const hasDistance =
+                Number.isFinite(Number(distance)) && Number(distance) > 0;
+
+              const statedDuration =
+                String(route.durationText ?? p.durationText ?? "").trim();
+
               const averageSpeed =
                 Math.max(route.averageSpeedKilometresPerHour ?? 50, 1);
 
@@ -2457,9 +2463,9 @@ fetch("./data/roadroute.geojson")
                */
 
               const drivingMinutes =
-                Math.round(
-                  distance / averageSpeed * 60
-                );
+                hasDistance
+                  ? Math.round(Number(distance) / averageSpeed * 60)
+                  : 0;
 
 
 
@@ -2552,49 +2558,66 @@ fetch("./data/roadroute.geojson")
 
 
 
-                <div>
-
-                  Distanz:
-                  <b>${distance} km</b>
-
-                </div>
-
-
-
-                <div>
-
-                  Dauer bei ${averageSpeed} km/h:
-                  <b>
-                    ${formatTime(drivingMinutes)}
-                  </b>
-
-                </div>
+                ${
+                  hasDistance
+                    ? `
+                      <div>
+                        Distanz:
+                        <b>${distance} km</b>
+                      </div>
+                    `
+                    : ""
+                }
 
 
 
-                <div>
+                ${
+                  statedDuration
+                    ? `
+                      <div>
+                        Dauer:
+                        <b>${statedDuration}</b>
+                      </div>
+                    `
+                    : hasDistance
+                      ? `
+                        <div>
+                          Dauer bei ${averageSpeed} km/h:
+                          <b>${formatTime(drivingMinutes)}</b>
+                        </div>
+                      `
+                      : ""
+                }
 
-                  Pausen (pro Stonn ${breakMinutesPerHour} min Paus):
-                  <b>
-                    ${formatTime(breakMinutes)}
-                  </b>
-
-                </div>
 
 
+                ${
+                  hasDistance && !statedDuration
+                    ? `
+                      <div>
+                        Pausen (pro Stonn ${breakMinutesPerHour} min Paus):
+                        <b>${formatTime(breakMinutes)}</b>
+                      </div>
+                    `
+                    : ""
+                }
 
-                <div style="
-                  margin-top:6px;
-                  padding-top:6px;
-                  border-top:1px solid #aaa;
-                ">
 
-                  Total:
-                  <b>
-                    ${formatTime(totalMinutes)}
-                  </b>
 
-                </div>
+                ${
+                  hasDistance && !statedDuration
+                    ? `
+                      <div style="
+                        margin-top:6px;
+                        padding-top:6px;
+                        border-top:1px solid #aaa;
+                      ">
+                        Total:
+                        <b>${formatTime(totalMinutes)}</b>
+                      </div>
+                    `
+                    : ""
+                }
 
                 ${
                   route.information

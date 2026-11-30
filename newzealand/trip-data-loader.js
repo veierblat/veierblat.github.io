@@ -91,9 +91,16 @@
     return [...days]
       .sort((a, b) => a.order - b.order)
       .map(day => {
+        const common = {
+          id: day.id ?? "",
+          order: Number(day.order ?? 0),
+          sourceDate: day.date ?? null,
+          date: day.dateText ?? ""
+        };
+
         if (day.type === "motorhome") {
           return {
-            date: day.dateText ?? "",
+            ...common,
             from: day.origin ?? "",
             to: day.destination ?? "",
             distance: day.distanceKilometres ?? "",
@@ -107,7 +114,7 @@
           : [];
 
         return {
-          date: day.dateText ?? "",
+          ...common,
           item1: information[0] ?? "",
           item2: information[1] ?? "",
           item3: information[2] ?? "",

@@ -592,7 +592,7 @@ body.editing .add-row-container {
     id="editButton"
     type="button"
   >
-    ✏️ Edit
+    ✏️ Reesplang änneren
   </button>
 
   <button
@@ -600,7 +600,7 @@ body.editing .add-row-container {
     class="hidden"
     type="button"
   >
-    ✓ Speichern
+    ✓ Späicheren
   </button>
 
   <button
@@ -608,7 +608,7 @@ body.editing .add-row-container {
     class="hidden"
     type="button"
   >
-    Abbrechen
+    Ofbriechen
   </button>
 
 
@@ -622,14 +622,14 @@ body.editing .add-row-container {
     id="exportButton"
     type="button"
   >
-    ⬇️ planning.js exportieren
+    ⬇️ GitHub-Datei exportéieren
   </button>
 
   <button
     id="resetButton"
     type="button"
   >
-    ↩ Website-Version laden
+    ↩ Websäit-Versioun lueden
   </button>
   
   <div id="versionInfo">
@@ -1491,6 +1491,9 @@ window.tripDataReady.then(() => {
         0,
 
         {
+          id: `web-day-${Date.now()}`,
+          order: 0,
+          sourceDate: null,
           date: "",
           item1: "",
           item2: "",
@@ -1519,6 +1522,9 @@ window.tripDataReady.then(() => {
         0,
 
         {
+          id: `web-day-${Date.now()}`,
+          order: 0,
+          sourceDate: null,
           date: "",
           from: "",
           to: "",
@@ -1536,6 +1542,9 @@ window.tripDataReady.then(() => {
 
       currentPlanning.push({
 
+        id: `web-day-${Date.now()}`,
+        order: 0,
+        sourceDate: null,
         date: "",
         item1: "",
         item2: "",
@@ -1738,20 +1747,11 @@ window.tripDataReady.then(() => {
 
   /*
    * ============================================================
-   * PLANNING.JS EXPORTIEREN
+   * TRIP-DATA.JSON FIR GITHUB EXPORTÉIEREN
    * ============================================================
    *
-   * Beim Export wird automatisch eine neue Versionsnummer
-   * erzeugt.
-   *
-   * Beispiel:
-   *
-   * Website Version 1
-   *       ↓
-   * Export Version 2
-   *
-   * Nach dem Hochladen nach GitHub ist die Website
-   * anschließend Version 2.
+   * Déi komplett ëffentlech Datestruktur bleift erhalen.
+   * Nëmmen den Reesplang gëtt duerch déi lokal Ännerungen ersat.
    * ============================================================
    */
 
@@ -1768,43 +1768,43 @@ window.tripDataReady.then(() => {
     }
 
 
-    /*
-     * Neue Version bestimmen.
-     */
+    const exportVersion = Math.max(
+      currentVersion,
+      PLANNING_VERSION
+    ) + 1;
 
-    const exportVersion =
-      Math.max(
-        currentVersion,
-        PLANNING_VERSION
-      ) + 1;
+    const exportedData = JSON.parse(
+      JSON.stringify(window.tripData)
+    );
 
+    exportedData.generatedAt = new Date().toISOString();
+    exportedData.itinerary = currentPlanning.map((item, index) => {
+      const isMotorhome = item.type === "motorhome";
+      const information = isMotorhome
+        ? []
+        : [item.item1, item.item2, item.item3, item.item4]
+            .map(value => String(value ?? "").trim())
+            .filter(Boolean);
 
-    /*
-     * Inhalt der neuen planning.js
-     */
+      return {
+        id: item.id || `web-day-${Date.now()}-${index}`,
+        order: index,
+        date: item.sourceDate ?? null,
+        dateText: String(item.date ?? "").trim(),
+        type: item.type || "travel",
+        origin: isMotorhome ? String(item.from ?? "").trim() : "",
+        destination: isMotorhome ? String(item.to ?? "").trim() : "",
+        distanceKilometres: isMotorhome
+          ? Number(item.distance) || 0
+          : null,
+        nights: isMotorhome
+          ? Number(item.nights) || 0
+          : null,
+        information
+      };
+    });
 
-    const fileContent =
-
-`/*
- * ============================================================
- * NEUSEELAND 2026 – REISEPLANUNG
- * ============================================================
- *
- * Diese Datei wurde aus planning.html exportiert.
- *
- * Version ${exportVersion}
- *
- * ============================================================
- */
-
-const PLANNING_VERSION = ${exportVersion};
-
-const planning = ${JSON.stringify(
-  currentPlanning,
-  null,
-  2
-)};
-`;
+    const fileContent = JSON.stringify(exportedData, null, 2);
 
 
     /*
@@ -1816,7 +1816,7 @@ const planning = ${JSON.stringify(
         [fileContent],
         {
           type:
-            "text/javascript;charset=utf-8"
+            "application/json;charset=utf-8"
         }
       );
 
@@ -1832,7 +1832,7 @@ const planning = ${JSON.stringify(
     link.href = url;
 
     link.download =
-      "planning.js";
+      "trip-data.json";
 
 
     document.body.appendChild(link);
