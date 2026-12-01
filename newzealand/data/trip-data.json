@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:00:00Z",
+  "generatedAt": "2026-12-01T03:56:03Z",
   "itinerary": [
     {
       "date": null,
@@ -128,7 +128,7 @@
       "date": null,
       "dateText": "Mon, 16 Nov 2026",
       "destination": "Lake Wānaka",
-      "distanceKilometres": null,
+      "distanceKilometres": 70,
       "id": "day-motorhome-5",
       "information": [],
       "nights": 2,
@@ -152,7 +152,7 @@
       "date": null,
       "dateText": "Sat, 21 Nov 2026",
       "destination": "Haast",
-      "distanceKilometres": null,
+      "distanceKilometres": 125,
       "id": "day-motorhome-7",
       "information": [],
       "nights": 1,
@@ -164,7 +164,7 @@
       "date": null,
       "dateText": "Sun, 22 Nov 2026",
       "destination": "Franz Josef Glacier",
-      "distanceKilometres": null,
+      "distanceKilometres": 144,
       "id": "day-motorhome-8",
       "information": [],
       "nights": 2,
@@ -188,7 +188,7 @@
       "date": null,
       "dateText": "Wed, 25 Nov 2026",
       "destination": "Punakaiki",
-      "distanceKilometres": null,
+      "distanceKilometres": 82,
       "id": "day-motorhome-10",
       "information": [],
       "nights": 2,
@@ -200,7 +200,7 @@
       "date": null,
       "dateText": "Fri, 27 Nov 2026",
       "destination": "Murchison",
-      "distanceKilometres": null,
+      "distanceKilometres": 148,
       "id": "day-motorhome-11",
       "information": [],
       "nights": 1,
@@ -1401,7 +1401,7 @@
       "longitude": 169.24587966569226,
       "name": "6 Camp Lake Hāwea Holiday Park",
       "nights": 3,
-      "notes": "Alternative zu Tasman Holiday Parks – Wānaka.",
+      "notes": "",
       "phone": "+6434431767",
       "photo": "images/camping-6.jpg",
       "place": "",
@@ -1410,7 +1410,7 @@
     },
     {
       "category": "",
-      "dateText": "21.11.–22.11.2026",
+      "dateText": "",
       "distance": "",
       "duration": "",
       "facilities": "RES, WC",
@@ -1638,6 +1638,42 @@
       "place": "Auckland, 2 High Street. Tel: +64 9 925 9000",
       "secondaryWebsite": "",
       "website": ""
+    },
+    {
+      "dateText": "16.11.–18.11.2026",
+      "id": "camping-wanaka-tasman",
+      "kind": "camping",
+      "latitude": -44.7051425,
+      "longitude": 169.1092432,
+      "name": "Tasman Holiday Parks – Wānaka",
+      "nights": 2,
+      "phone": "+64 3 443 7766",
+      "place": "263 Studholme Road North, Wānaka",
+      "website": "https://tasmanholidayparks.com/south-island/otago/wanaka/"
+    },
+    {
+      "dateText": "21.11.–22.11.2026",
+      "id": "camping-haast-lodge",
+      "kind": "camping",
+      "latitude": -43.8825631,
+      "longitude": 169.0437806,
+      "name": "Haast Lodge Backpackers & Motor Park",
+      "nights": 1,
+      "phone": "",
+      "place": "Marks Road, Haast",
+      "website": "https://www.rankers.co.nz/experiences/2599-Haast_Lodge"
+    },
+    {
+      "dateText": "25.11.–27.11.2026",
+      "id": "camping-punakaiki-beach",
+      "kind": "camping",
+      "latitude": -42.10742,
+      "longitude": 171.33648,
+      "name": "Punakaiki Beach Camp",
+      "nights": 2,
+      "phone": "+64 3 731 1894",
+      "place": "5 Owen Street, Punakaiki",
+      "website": "https://www.punakaikibeachcamp.co.nz/"
     }
   ],
   "routes": [
@@ -1716,14 +1752,14 @@
       "breakMinutesPerDrivingHour": 15,
       "dateText": "16.11.2026",
       "destination": "Lake Wānaka",
-      "destinationCamping": "",
-      "distanceKilometres": null,
+      "destinationCamping": "Tasman Holiday Parks – Wānaka",
+      "distanceKilometres": 70,
       "durationText": "",
       "id": "route-5",
       "information": "",
       "order": 5,
       "origin": "Queenstown",
-      "originCamping": "Creeksyde Holiday Park"
+      "originCamping": "Queenstown Holiday Park Creeksyde"
     },
     {
       "averageSpeedKilometresPerHour": 50,
@@ -1737,15 +1773,15 @@
       "information": "",
       "order": 6,
       "origin": "Lake Wānaka",
-      "originCamping": ""
+      "originCamping": "Tasman Holiday Parks – Wānaka"
     },
     {
       "averageSpeedKilometresPerHour": 50,
       "breakMinutesPerDrivingHour": 15,
       "dateText": "21.11.2026",
       "destination": "Haast",
-      "destinationCamping": "",
-      "distanceKilometres": null,
+      "destinationCamping": "Haast Lodge Backpackers & Motor Park",
+      "distanceKilometres": 125,
       "durationText": "2 h 0 min",
       "id": "route-7",
       "information": "",
@@ -1759,13 +1795,13 @@
       "dateText": "22.11.2026",
       "destination": "Franz Josef Glacier",
       "destinationCamping": "Orange Sheep Campervan Park",
-      "distanceKilometres": null,
+      "distanceKilometres": 144,
       "durationText": "4 h 0 min",
       "id": "route-8",
       "information": "",
       "order": 8,
       "origin": "Haast",
-      "originCamping": ""
+      "originCamping": "Haast Lodge Backpackers & Motor Park"
     },
     {
       "averageSpeedKilometresPerHour": 50,
@@ -1786,8 +1822,8 @@
       "breakMinutesPerDrivingHour": 15,
       "dateText": "25.11.2026",
       "destination": "Punakaiki",
-      "destinationCamping": "",
-      "distanceKilometres": null,
+      "destinationCamping": "Punakaiki Beach Camp",
+      "distanceKilometres": 82,
       "durationText": "",
       "id": "route-10",
       "information": "",
@@ -1800,14 +1836,14 @@
       "breakMinutesPerDrivingHour": 15,
       "dateText": "27.11.2026",
       "destination": "Murchison",
-      "destinationCamping": "Camping: Murchison Riverside Holiday Park",
-      "distanceKilometres": null,
+      "destinationCamping": "Murchison Motorhome Park",
+      "distanceKilometres": 148,
       "durationText": "6 h 30 min",
       "id": "route-11",
       "information": "",
       "order": 11,
       "origin": "Punakaiki",
-      "originCamping": ""
+      "originCamping": "Punakaiki Beach Camp"
     },
     {
       "averageSpeedKilometresPerHour": 50,
@@ -1922,11 +1958,11 @@
       "order": 5
     },
     {
-      "campingSummary": "",
+      "campingSummary": "Tasman Holiday Parks – Wānaka\n263 Studholme Road North, Wānaka",
       "dateText": "16.11.–18.11.2026",
       "id": "stop-6",
-      "latitude": -44.6967,
-      "longitude": 169.1321,
+      "latitude": -44.7051425,
+      "longitude": 169.1092432,
       "name": "Lake Wānaka",
       "nights": 2,
       "notes": "Zwou Nuechten um Lake Wānaka",
@@ -1944,14 +1980,14 @@
       "order": 7
     },
     {
-      "campingSummary": "",
+      "campingSummary": "Haast Lodge Backpackers & Motor Park\nMarks Road, Haast",
       "dateText": "21.11.–22.11.2026",
       "id": "stop-8",
-      "latitude": -43.8817,
-      "longitude": 169.0417,
+      "latitude": -43.8825631,
+      "longitude": 169.0437806,
       "name": "Haast",
       "nights": 1,
-      "notes": "Tëschestopp zu Haast",
+      "notes": "",
       "order": 8
     },
     {
@@ -1977,11 +2013,11 @@
       "order": 10
     },
     {
-      "campingSummary": "",
+      "campingSummary": "Punakaiki Beach Camp\n5 Owen Street, Punakaiki",
       "dateText": "25.11.–27.11.2026",
       "id": "stop-11",
-      "latitude": -42.1136,
-      "longitude": 171.3263,
+      "latitude": -42.10742,
+      "longitude": 171.33648,
       "name": "Punakaiki",
       "nights": 2,
       "notes": "Punakaiki an d’Pancake Rocks",
