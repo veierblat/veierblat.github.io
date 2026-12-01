@@ -1025,22 +1025,24 @@ campings.forEach(camp => {
 
     ${window.tripPhotoMarkup(camp)}
 
+    ${camp.place ? `<div>${camp.place}</div>` : ""}
 
     <div>
 
-      📅 ${camp.date}
+      ${camp.date ? `📅 ${camp.date}` : ""}
+      ${camp.nights > 0
+        ? `<br>🌙 ${camp.nights} Nuecht${camp.nights === 1 ? "" : "en"}`
+        : ""}
 
     </div>
 
 
-    <div style="margin-top:8px;">
-
-      <b>Äusstattung</b>
-      <br>
-
-      ${camp.facilities}
-
-    </div>
+    ${camp.facilities ? `
+      <div style="margin-top:8px;">
+        <b>Äusstattung</b><br>
+        ${camp.facilities}
+      </div>
+    ` : ""}
 
   `;
 
@@ -2193,6 +2195,9 @@ function collectionMetadata(item, kind) {
   }
 
   if (kind === "camping") {
+    if (item.nights > 0) {
+      values.push(`🌙 ${item.nights} Nuecht${item.nights === 1 ? "" : "en"}`);
+    }
     if (item.reservationStatus) values.push(item.reservationStatus);
     if (item.siteType) values.push(item.siteType);
   }
@@ -2361,7 +2366,7 @@ document.addEventListener("keydown", event => {
  * ============================================================
  */
 
-fetch("./data/roadroute.geojson")
+fetch("./data/roadroute.geojson", { cache: "no-store" })
 
   .then(response =>
     response.json()
